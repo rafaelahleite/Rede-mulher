@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rede Mulher — protótipo TCC</title>
+<style>
+:root{--rose:#b83262;--light:#fff7fa;--dark:#33252b;--muted:#6f6268;--card:#fff;--line:#eadde2}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--dark)}
+header{background:linear-gradient(135deg,#9f2857,#d85b83);color:white;padding:28px 20px;border-radius:0 0 28px 28px}
+header h1{margin:0 0 8px;font-size:28px} header p{margin:0;opacity:.95}
+main{max-width:720px;margin:auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 14px #5d314010}
+h2{font-size:20px;margin:0 0 10px}.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;margin:9px 0;font-size:16px;font-weight:700;cursor:pointer}
+.primary{background:var(--rose);color:white}.danger{background:#8e1f2f;color:white}.soft{background:#f7e8ee;color:var(--rose)}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.hidden{display:none}.option{border:1px solid var(--line);padding:12px;border-radius:12px;margin:8px 0}
+footer{text-align:center;padding:20px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>🌷 Rede Mulher</h1><p>Acolhimento, informação e caminhos de apoio</p></header>
+<main>
+<section class="card">
+<h2>Você está em segurança agora?</h2>
+<button class="btn danger" onclick="show('emergencia')">Não / estou em perigo</button>
+<button class="btn soft" onclick="show('orientacao')">Sim, quero orientação</button>
+</section>
+
+<section id="emergencia" class="card hidden">
+<h2>🚨 Priorize sua segurança</h2>
+<p>Se houver risco imediato, procure um local seguro e acione o serviço de emergência.</p>
+<button class="btn danger" onclick="location.href='tel:190'">Ligar 190 — Polícia Militar</button>
+<button class="btn soft" onclick="location.href='tel:192'">Ligar 192 — SAMU</button>
+<p class="small">Em situação de emergência, o Governo Federal orienta acionar a Polícia Militar pelo 190. Se estiver ferida, o SAMU 192 também pode ser acionado.</p>
+</section>
+
+<section id="orientacao" class="card hidden">
+<h2>💬 Como posso ajudar?</h2>
+<button class="btn primary" onclick="show('tipos')">Entender os tipos de violência</button>
+<button class="btn soft" onclick="show('enfermagem')">Como a enfermagem pode acolher?</button>
+<button class="btn soft" onclick="show('apoio')">Buscar orientação e apoio</button>
+</section>
+
+<section id="tipos" class="card hidden">
+<h2>Tipos de violência</h2>
+<div class="option"><b>Física</b><br>Agressões, empurrões, socos, chutes e outras lesões.</div>
+<div class="option"><b>Psicológica</b><br>Ameaças, humilhações, controle, isolamento e intimidação.</div>
+<div class="option"><b>Sexual</b><br>Qualquer ato sexual sem consentimento.</div>
+<div class="option"><b>Patrimonial/econômica</b><br>Controle ou destruição de dinheiro, documentos ou bens.</div>
+</section>
+
+<section id="enfermagem" class="card hidden">
+<h2>👩‍⚕️ Papel da enfermagem</h2>
+<div class="option">1. Acolher sem julgamentos.</div>
+<div class="option">2. Garantir privacidade e escuta qualificada.</div>
+<div class="option">3. Identificar sinais e necessidades de saúde.</div>
+<div class="option">4. Registrar adequadamente.</div>
+<div class="option">5. Orientar e encaminhar para a rede de proteção.</div>
+<p class="small">O aplicativo é um protótipo educativo para a feira/TCC e não substitui avaliação profissional.</p>
+</section>
+
+<section id="apoio" class="card hidden">
+<h2>📞 Canais de apoio</h2>
+<p><b>Ligue 180</b> — Central de Atendimento à Mulher, gratuita e 24 horas.</p>
+<button class="btn primary" onclick="location.href='tel:180'">Ligar 180</button>
+<button class="btn soft" onclick="location.href='https://wa.me/556196100180'">WhatsApp do 180</button>
+<p class="small">O 180 orienta sobre direitos e serviços da rede de atendimento e recebe/encaminha denúncias. Em emergência, ligue 190.</p>
+</section>
+
+<section class="card">
+<h2>📝 Para a feira</h2>
+<p><b>Objetivo:</b> facilitar o acesso a informação, acolhimento e caminhos de ajuda, além de demonstrar como a enfermagem pode atuar na identificação e proteção.</p>
+<p class="small">Protótipo acadêmico — não coleta dados pessoais nem armazena relatos.</p>
+</section>
+</main>
+<footer>Projeto acadêmico • Violência contra a mulher • Enfermagem</footer>
+<script>
+function show(id){
+  document.querySelectorAll('section[id]').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
